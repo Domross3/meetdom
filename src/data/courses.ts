@@ -494,9 +494,9 @@ const courses: Course[] = [
     semester: 'Spring/Summer',
     year: 2025,
     transferCredit: false,
-    credits: 0,
+    credits: 1,
     shortAnnotation:
-      'Worked in technical sales planning using Excel, SQL, and Power Automate. The Aalto course was the academic credit attached to this experience.',
+      'Worked in technical sales planning using Excel, SQL, and Power Automate. Took a one-credit class alongside the internship.',
     longAnnotation: '',
   },
 
