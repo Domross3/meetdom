@@ -665,7 +665,7 @@ const courses: Course[] = [
     transferCredit: false,
     credits: 4,
     shortAnnotation:
-      '"Of all the courses I\'ve ever taken, this was one of them." — New York Times Review of CS Courses',
+      '"Of all the courses I\'ve ever taken, this was one of them" - New York Times Review of CS Courses',
     longAnnotation: '',
   },
 ]
