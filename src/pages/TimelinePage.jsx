@@ -180,7 +180,8 @@ export default function TimelinePage() {
               <header className="semester-header">
                 <h2>{group.label}</h2>
                 <p>
-                  {group.courses.length} courses · {totalCredits(group.courses)} credits
+                  {group.courses.length} {group.courses.length === 1 ? 'course' : 'courses'} ·{' '}
+                  {totalCredits(group.courses)} credits
                 </p>
               </header>
 

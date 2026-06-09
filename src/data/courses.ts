@@ -80,11 +80,11 @@ const courses: Course[] = [
     longAnnotation: '',
   },
   {
-    id: 'ap-calculus-i-fall-2022',
+    id: 'ap-calculus-i-2022',
     code: 'AP CREDIT',
     name: 'Calculus I',
     disciplines: [],
-    semester: 'Fall',
+    semester: 'AP Credit',
     year: 2022,
     transferCredit: true,
     credits: 2,

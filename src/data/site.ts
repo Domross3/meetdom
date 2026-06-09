@@ -142,6 +142,7 @@ export const SONGS: Song[] = [
 ]
 
 const SEMESTER_ORDER: Record<Semester, number> = {
+  'AP Credit': 0,
   Winter: 1,
   'Spring/Summer': 2,
   Fall: 3,
@@ -184,7 +185,7 @@ export function semesters(order: 'newest' | 'oldest' = 'newest'): SemesterGroup[
     const sortKey = course.year * 10 + SEMESTER_ORDER[course.semester]
     const key = String(sortKey)
     const group = grouped.get(key) ?? {
-      label: `${course.semester} ${course.year}`,
+      label: course.semester === 'AP Credit' ? 'AP Credit' : `${course.semester} ${course.year}`,
       semester: course.semester,
       year: course.year,
       sortKey,
