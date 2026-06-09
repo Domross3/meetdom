@@ -641,6 +641,33 @@ const courses: Course[] = [
     shortAnnotation: 'How to make the business case for sustainability.',
     longAnnotation: '',
   },
+
+  // ─── Spring/Summer 2026 ────────────────────────────────────────────────────
+  {
+    id: 'eecs-482-spring-2026',
+    code: 'EECS 482',
+    name: 'Operating Systems',
+    disciplines: ['CS'],
+    semester: 'Spring/Summer',
+    year: 2026,
+    transferCredit: false,
+    credits: 4,
+    shortAnnotation: "You've heard the horrors.",
+    longAnnotation: '',
+  },
+  {
+    id: 'eecs-376-spring-2026',
+    code: 'EECS 376',
+    name: 'Foundations of Computer Science',
+    disciplines: ['CS'],
+    semester: 'Spring/Summer',
+    year: 2026,
+    transferCredit: false,
+    credits: 4,
+    shortAnnotation:
+      '"Of all the courses I\'ve ever taken, this was one of them." — New York Times Review of CS Courses',
+    longAnnotation: '',
+  },
 ]
 
 export default courses
