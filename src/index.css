@@ -679,15 +679,6 @@ img {
   color: var(--faint);
 }
 
-.terminal-caret {
-  width: 8px;
-  height: 15px;
-  transform: translateY(2px);
-  background: var(--accent);
-  box-shadow: var(--glow);
-  animation: caret-blink 1.05s steps(1) infinite;
-}
-
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1918,6 +1909,28 @@ img {
   line-height: 1.5;
 }
 
+.discipline-epigraph {
+  max-width: 56ch;
+  margin-bottom: 18px;
+}
+
+.discipline-epigraph .epigraph-latin {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.discipline-epigraph .epigraph-translation {
+  display: block;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 .discipline-stats {
   display: flex;
   gap: 20px;
@@ -2266,11 +2279,6 @@ img {
   }
 }
 
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
 
 @keyframes marquee {
   to {
