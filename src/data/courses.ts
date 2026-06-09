@@ -79,6 +79,19 @@ const courses: Course[] = [
     shortAnnotation: 'To avoid redundancy with AP Pysch, took a more biology-focused intro psych course.',
     longAnnotation: '',
   },
+  {
+    id: 'ap-calculus-i-fall-2022',
+    code: 'AP CREDIT',
+    name: 'Calculus I',
+    disciplines: [],
+    semester: 'Fall',
+    year: 2022,
+    transferCredit: true,
+    credits: 2,
+    shortAnnotation:
+      'Scored a 4 on the AP Calculus BC exam and dropped all remaining AP credits to avoid paying upper-level tuition.',
+    longAnnotation: '',
+  },
 
   // ─── Winter 2023 ───────────────────────────────────────────────────────────
   {
