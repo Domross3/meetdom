@@ -39,7 +39,14 @@ export default function DisciplinePage() {
         </div>
         <div className="discipline-rule" />
         <h1>{item.label}</h1>
-        <p>{item.description}</p>
+        {item.epigraph ? (
+          <div className="discipline-epigraph">
+            <span className="epigraph-latin">{item.epigraph.latin}</span>
+            <span className="epigraph-translation">{item.epigraph.translation}</span>
+          </div>
+        ) : (
+          <p>{item.description}</p>
+        )}
         <div className="discipline-stats">
           <span>
             <b>{disciplineCourses.length}</b> courses

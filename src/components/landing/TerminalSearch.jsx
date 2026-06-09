@@ -232,7 +232,6 @@ export default function TerminalSearch() {
           spellCheck="false"
           aria-label="Search the site"
         />
-        <span className="terminal-caret" />
       </form>
     </div>
   )

@@ -9,6 +9,8 @@ export interface DisciplineDefinition {
   label: string
   kind: 'Major' | 'Minor' | 'For fun'
   description: string
+  /** Optional epigraph shown in place of the description on the discipline detail page. */
+  epigraph?: { latin: string; translation: string }
   requiredCredits: number
 }
 
@@ -27,6 +29,10 @@ export const DISCIPLINES: DisciplineDefinition[] = [
     label: 'Computer Science',
     kind: 'Major',
     description: 'Systems, algorithms, artificial intelligence, and software development.',
+    epigraph: {
+      latin: 'Te occidere possunt sed te edere non possunt nefas est.',
+      translation: '“They can kill you, but the legalities of eating you are quite a bit dicier.”',
+    },
     requiredCredits: 55,
   },
   {
@@ -66,7 +72,7 @@ export const DISCIPLINES: DisciplineDefinition[] = [
     key: 'Extracurricular',
     label: 'Extracurricular',
     kind: 'For fun',
-    description: 'Courses outside the degree and minor requirements.',
+    description: 'Classes I took that count for nothing.',
     requiredCredits: 0,
   },
 ]

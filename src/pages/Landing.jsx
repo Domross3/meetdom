@@ -96,9 +96,7 @@ export default function Landing() {
               const target = item.requiredCredits || earned || 1
               const percent = Math.min(Math.round((earned / target) * 100), 100)
               const label = item.requiredCredits
-                ? earned >= item.requiredCredits
-                  ? `${earned} / ${item.requiredCredits} credits`
-                  : `${earned} / ${item.requiredCredits} credits`
+                ? `${earned} / ${item.requiredCredits} credits`
                 : `${earned} credits`
 
               return (
