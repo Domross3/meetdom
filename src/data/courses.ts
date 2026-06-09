@@ -659,7 +659,7 @@ const courses: Course[] = [
     id: 'eecs-376-spring-2026',
     code: 'EECS 376',
     name: 'Foundations of Computer Science',
-    disciplines: ['CS'],
+    disciplines: ['CS', 'CogSci'],
     semester: 'Spring/Summer',
     year: 2026,
     transferCredit: false,
