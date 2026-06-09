@@ -87,7 +87,7 @@ export default function TimelinePage() {
       <div className="timeline-stat-strip">
         <TimelineStat label="courses" value={courses.length} />
         <TimelineStat label="credits" value={totalCredits()} />
-        <TimelineStat label="disciplines" value={`0${DISCIPLINES.length}`} />
+        <TimelineStat label="disciplines" value="05" />
         <TimelineStat
           label="span"
           value={`${Math.min(...years)}→${String(Math.max(...years)).slice(2)}`}
