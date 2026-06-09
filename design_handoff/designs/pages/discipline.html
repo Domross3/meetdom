@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discipline — Dominic Ross</title>
+<link rel="stylesheet" href="../assets/site.css" />
+<style>
+  .dhead { padding: 44px 0 30px; position: relative; }
+  .dhead .bigcount { position: absolute; right: 0; top: 30px; font-family: var(--mono); font-size: clamp(60px,9vw,120px); font-weight: 700; color: var(--dc); opacity: .12; letter-spacing: -.04em; line-height: 1; pointer-events: none; }
+  .dhead .spine-accent { width: 46px; height: 4px; border-radius: 3px; background: var(--dc); box-shadow: 0 0 16px var(--dc); margin-bottom: 22px; }
+  .dhead h1 { font-size: clamp(38px,6vw,68px); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin-bottom: 16px; }
+  .dhead .desc { font-size: 18px; color: var(--muted); max-width: 52ch; line-height: 1.5; margin-bottom: 18px; }
+  .dhead .stats { font-family: var(--mono); font-size: 13px; color: var(--faint); display: flex; gap: 20px; }
+  .dhead .stats b { color: var(--dc); }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ccard { border: 1px solid var(--line); border-left: 3px solid var(--dc); border-radius: 12px; background: var(--bg-2); padding: 18px 20px; transition: border-color .2s, transform .2s; }
+  .ccard:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--dc) 50%, var(--line)); }
+  .ccard .top { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 12px; color: var(--dc); margin-bottom: 7px; }
+  .ccard .top .sem { color: var(--faint); }
+  .ccard h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; letter-spacing: -.01em; }
+  .ccard p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .related { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rcard { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); padding: 18px 20px; transition: border-color .2s, transform .2s; }
+  .rcard:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .rcard h3 { font-size: 16px; font-weight: 600; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .rcard p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .switch a { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 6px 13px; border-radius: 999px; transition: border-color .2s, color .2s; display:inline-flex; align-items:center; gap:7px; }
+  .switch a::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--tc,var(--muted)); }
+  .switch a:hover { color: var(--text); border-color: var(--tc, var(--line-2)); }
+  .switch a.cur { color: var(--text); border-color: var(--tc); background: color-mix(in srgb, var(--tc) 12%, transparent); }
+  /* index mode */
+  .itiles { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .itile { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); padding: 24px; position: relative; overflow: hidden; transition: border-color .25s, transform .25s; min-height: 180px; display: flex; flex-direction: column; gap: 14px; }
+  .itile::after { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--tc); }
+  .itile:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--tc) 55%, var(--line)); }
+  .itile .c { font-family: var(--mono); font-size: 11px; color: var(--tc); border: 1px solid color-mix(in srgb, var(--tc) 35%, transparent); padding: 4px 10px; border-radius: 999px; align-self: flex-start; }
+  .itile h3 { font-size: 19px; font-weight: 600; }
+  .itile p { font-size: 13.5px; color: var(--muted); line-height: 1.5; flex: 1; }
+  @media (max-width:760px){ .cgrid,.related{grid-template-columns:1fr} .itiles{grid-template-columns:1fr 1fr} .dhead .bigcount{display:none} }
+</style>
+</head>
+<body>
+  <main class="wrap wrap-wide" id="root"></main>
+  <script src="../assets/site-data.js"></script>
+  <script>
+    Site.mountChrome('home');
+    const root=document.getElementById('root');
+    const slug=Site.param('slug');
+    const d = slug ? Site.discBySlug(slug) : null;
+
+    if(!d){
+      // index of all disciplines
+      root.innerHTML = `
+        <div class="page-head"><div class="eyebrow">Explore by discipline</div><h1>Disciplines</h1>
+        <p class="lead">Two majors, three minors, ${Site.totalCourses()} courses. Six lenses on the same education — <em>pick one to go deep.</em></p></div>
+        <div class="itiles">${Site.DISCIPLINES.map(x=>`
+          <a class="itile" style="--tc:var(${x.cssvar})" href="discipline.html?slug=${x.slug}">
+            <span class="c">${Site.countFor(x.key)} courses</span>
+            <h3>${x.label}</h3><p>${x.desc}</p>
+            <span class="mono" style="font-size:12px;color:var(--faint)">open →</span>
+          </a>`).join('')}</div>`;
+    } else {
+      const courses = Site.coursesForDiscipline(d.key);
+      const credits = courses.reduce((a,c)=>a+c.credits,0);
+      const related = Site.projectsForDiscipline(d.key);
+      const dc = `var(${d.cssvar})`;
+      root.innerHTML = `
+        <div class="crumbs" style="padding-top:34px"><a href="../Homepage.html">home</a><span class="sep">/</span><a href="discipline.html">disciplines</a><span class="sep">/</span><span>${d.label}</span></div>
+        <div class="dhead" style="--dc:${dc}">
+          <div class="bigcount">${String(Site.countFor(d.key)).padStart(2,'0')}</div>
+          <div class="spine-accent"></div>
+          <h1>${d.label}</h1>
+          <div class="desc">${d.desc}</div>
+          <div class="stats"><span><b>${courses.length}</b> courses</span><span><b>${credits}</b> credits</span>${related.length?`<span><b>${related.length}</b> related projects</span>`:''}</div>
+        </div>
+        <div class="switch">${Site.DISCIPLINES.map(x=>`<a href="discipline.html?slug=${x.slug}" class="${x.slug===d.slug?'cur':''}" style="--tc:var(--accent)">${x.label}</a>`).join('')}</div>
+        <div class="sec-label" style="margin-top:44px"><span class="num">/</span> coursework <span class="ln"></span> ${courses.length} classes</div>
+        <div class="cgrid">${courses.map(c=>`
+          <div class="ccard" style="--dc:${dc}">
+            <div class="top"><span>${Site.esc(c.code)}</span><span class="sem">${c.sem} ${c.year} · ${c.credits} cr</span></div>
+            <h3>${Site.esc(c.name)}</h3><p>${Site.esc(c.note||'')}</p>
+          </div>`).join('')}</div>
+        ${related.length?`<div class="sec-label" style="margin-top:48px"><span class="num">/</span> related work <span class="ln"></span></div>
+          <div class="related">${related.map(p=>`<a class="rcard" href="project.html?id=${p.id}"><h3>${Site.esc(p.title)} <span class="accent">→</span></h3><p>${Site.esc(p.tagline)}</p></a>`).join('')}</div>`:''}`;
+      document.title = d.label + ' — Dominic Ross';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Post — Dominic Ross</title>
+<link rel="stylesheet" href="../assets/site.css" />
+<style>
+  .article { max-width: 720px; margin: 0 auto; }
+  .ahead { padding: 34px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .ahead .meta { font-family: var(--mono); font-size: 12.5px; color: var(--faint); display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+  .ahead h1 { font-size: clamp(30px, 4.6vw, 46px); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; margin-bottom: 14px; }
+  .ahead .sub { font-size: 18px; color: var(--muted); line-height: 1.5; }
+  .ahead .tags { display: flex; gap: 6px; margin-top: 16px; }
+  .prose { font-size: 17px; line-height: 1.75; color: var(--text); }
+  .prose p { margin-bottom: 24px; }
+  .prose blockquote { margin: 28px 0; padding: 16px 22px; border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 0 10px 10px 0; font-family: var(--mono); font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .prose .pullquote { margin: 36px 0; padding: 0 0 0 4px; font-size: 22px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: var(--text); border-left: 4px solid var(--accent-2); padding-left: 22px; }
+  .videowrap { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; margin-bottom: 32px; box-shadow: var(--shadow); }
+  .videowrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .backrow { margin-top: 48px; padding-top: 26px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .backrow a { color: var(--muted); } .backrow a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+  <main class="wrap" id="root"></main>
+  <script src="../assets/site-data.js"></script>
+  <script>
+    Site.mountChrome('writing');
+    const id = Site.param('id') || Site.POSTS[0].id;
+    const p = Site.post(id);
+    const root = document.getElementById('root');
+    if(!p){ root.innerHTML = `<div class="page-head"><h1>Post not found</h1><p class="lead"><a class="accent" href="blog.html">← back to writing</a></p></div>`; }
+    else {
+      function block(b){
+        if(b.type==='paragraph') return `<p>${Site.esc(b.text)}</p>`;
+        if(b.type==='blockquote') return `<blockquote>${Site.esc(b.text)}</blockquote>`;
+        if(b.type==='pullquote') return `<div class="pullquote">${Site.esc(b.text)}</div>`;
+        return '';
+      }
+      const video = p.videoUrl ? `<div class="videowrap"><iframe src="${p.videoUrl}" title="${Site.esc(p.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : '';
+      const body = (p.content||[]).map(block).join('');
+      root.innerHTML = `
+        <div class="article">
+          <div class="crumbs" style="padding-top:34px"><a href="../Homepage.html">home</a><span class="sep">/</span><a href="blog.html">writing</a><span class="sep">/</span><span>${Site.esc(p.title)}</span></div>
+          <div class="ahead">
+            <div class="meta"><span>${Site.fmtDate(p.date)}</span>${(p.tags||[]).length?`<span>·</span><span>${p.tags.join(', ')}</span>`:''}</div>
+            <h1>${Site.esc(p.title)}</h1>
+            ${p.subtitle?`<div class="sub">${Site.esc(p.subtitle)}</div>`:''}
+            ${(p.tags||[]).length?`<div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+          </div>
+          ${video}
+          <div class="prose">${body}</div>
+          <div class="backrow"><a href="blog.html">← all writing</a></div>
+        </div>`;
+      document.title = p.title + ' — Dominic Ross';
+    }
+  </script>
+</body>
+</html>

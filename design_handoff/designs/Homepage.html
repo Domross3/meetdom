@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dominic Ross</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #07080c;
+    --bg-2: #0c0e15;
+    --bg-3: #11131d;
+    --line: rgba(255,255,255,0.07);
+    --line-2: rgba(255,255,255,0.13);
+    --text: #e9ebf2;
+    --muted: #8a90a3;
+    --faint: #555a6c;
+    --accent: #5b8cff;
+    --accent-2: #2ee6c5;
+    --accent-soft: rgba(91,140,255,0.14);
+    --glow: 0 0 36px rgba(91,140,255,0.20);
+    --grid: rgba(255,255,255,0.022);
+    --cs: #5b8cff; --cog: #a78bfa; --biz: #f5b945; --phi: #fb7185; --ent: #fb923c; --ext: #94a3b8;
+    --shadow: 0 24px 60px -20px rgba(0,0,0,0.6);
+    --r: 14px;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #f3f5fa; --bg-2: #ffffff; --bg-3: #eef1f8;
+    --line: rgba(12,16,28,0.09); --line-2: rgba(12,16,28,0.16);
+    --text: #0e1018; --muted: #5a6175; --faint: #9aa0b2;
+    --accent: #3b6ef0; --accent-2: #0fb89a; --accent-soft: rgba(59,110,240,0.10);
+    --glow: 0 0 0 1px rgba(59,110,240,0.18); --grid: rgba(12,16,28,0.035);
+    --shadow: 0 18px 44px -22px rgba(20,30,60,0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans); background-color: var(--bg); color: var(--text);
+    -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 46px 46px; mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  /* kill all transitions for one frame during theme swap — prevents Chromium var()-in-transition staleness */
+  .no-trans, .no-trans * { transition: none !important; }
+  .mono { font-family: var(--mono); }
+  a { color: inherit; text-decoration: none; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); animation: blink 2.6s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .brand .sub { color: var(--faint); }
+  .bar-right { display: flex; align-items: center; gap: 18px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .bar-right a:hover { color: var(--text); }
+  .theme-btn { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; transition: border-color .2s, background-color .2s; }
+  .theme-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* hero */
+  .hero { padding: 70px 0 36px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,0.92fr) minmax(0,1.08fr); gap: 46px; align-items: stretch; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 9px; margin-bottom: 24px; }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+  h1.head { font-size: clamp(42px, 5.6vw, 74px); font-weight: 700; line-height: .98; letter-spacing: -.035em; margin-bottom: 22px; }
+  h1.head .em { color: inherit; font-weight: inherit; }
+  .pitch { font-size: 16.5px; color: var(--muted); max-width: 46ch; line-height: 1.62; margin-bottom: 28px; }
+  .pitch em { color: var(--muted); font-style: normal; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 13px; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line-2); transition: border-color .2s, filter .2s, transform .2s; cursor: pointer; }
+  .btn-ghost { color: var(--text); }
+  .btn .arr { transition: transform .2s; }
+  .btn:hover .arr { transform: translateX(3px); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: var(--glow); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+  /* terminal search panel (replaces graph) */
+  .term { position: relative; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, var(--bg-2), var(--bg)); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; min-height: 430px; }
+  .term-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .03em; }
+  .term-head .pips { display: flex; gap: 6px; }
+  .term-head .pip { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+  .term-head .pip.live { background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
+  .term-body { flex: 1; overflow-y: auto; padding: 16px 16px 6px; font-family: var(--mono); font-size: 13px; line-height: 1.62; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+  .term-body::-webkit-scrollbar { width: 7px; }
+  .term-body::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
+  .t-ln { white-space: pre-wrap; word-break: break-word; }
+  .t-dim { color: var(--faint); }
+  .t-mut { color: var(--muted); }
+  .t-acc { color: var(--accent); }
+  .t-acc2 { color: var(--accent-2); }
+  .t-b { font-weight: 600; color: var(--text); }
+  .t-sp { height: 9px; }
+  .t-prompt { color: var(--accent); white-space: nowrap; }
+  .t-prompt .tl { color: var(--accent-2); }
+  .t-echo { color: var(--text); }
+  .t-row { display: flex; gap: 8px; }
+  .t-ans { border-left: 2px solid var(--accent); padding: 8px 0 8px 12px; margin: 5px 0 9px; background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .t-ans .tag { color: var(--accent-2); font-size: 11px; }
+  .t-ans .a { color: var(--text); margin: 5px 0; }
+  .t-src a { color: var(--accent); }
+  .t-src a:hover { text-decoration: underline; }
+  .t-item { display: grid; grid-template-columns: 20px 1fr; gap: 9px; padding: 2px 0; cursor: pointer; }
+  .t-item:hover .nm { text-decoration: underline; }
+  .t-item .bul { color: var(--accent); }
+  .t-item .nm .m { color: var(--muted); }
+  .t-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 2px; }
+  .t-chip { font-size: 12px; color: var(--accent); border: 1px solid var(--line-2); border-radius: 6px; padding: 4px 10px; cursor: pointer; background: var(--accent-soft); transition: background .15s; }
+  .t-chip:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .term-input-line { display: flex; align-items: baseline; gap: 8px; padding: 11px 16px; border-top: 1px solid var(--line); flex-shrink: 0; }
+  .term-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-family: var(--mono); font-size: 13px; caret-color: var(--accent); }
+  .term-input::placeholder { color: var(--faint); }
+  .blinky { width: 8px; height: 15px; background: var(--accent); box-shadow: var(--glow); animation: cbl 1.05s steps(1) infinite; transform: translateY(2px); }
+  @keyframes cbl { 50% { opacity: 0; } }
+
+  /* stat strip */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--line); border-top: none; border-radius: 0 0 14px 14px; margin-top: -14px; background: var(--bg-2); font-family: var(--mono); }
+  .stat { padding: 13px 16px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat .k { font-size: 10px; color: var(--faint); letter-spacing: .1em; text-transform: uppercase; }
+  .stat .v { font-size: 19px; color: var(--text); margin-top: 3px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .stat .v b { color: var(--accent-2); font-weight: 600; }
+
+  /* skills marquee (editable placeholder) */
+  .marq-wrap { margin-top: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; align-items: stretch; overflow: hidden; }
+  .marq-label { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 20px; border-right: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); background: var(--bg-2); white-space: nowrap; }
+  .marq-mask { flex: 1; overflow: hidden; position: relative; }
+  .marq-track { display: inline-flex; white-space: nowrap; animation: marq 32s linear infinite; }
+  .marq-wrap:hover .marq-track { animation-play-state: paused; }
+  .marq-track span { font-family: var(--mono); font-size: 13px; color: var(--muted); padding: 13px 22px; display: inline-flex; align-items: center; }
+  .marq-track span::after { content: "/"; color: var(--accent); margin-left: 44px; opacity: .6; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+
+  /* sections */
+  section.block { padding: 60px 0; }
+  .block + .block { border-top: 1px solid var(--line); }
+  .sec-label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .sec-label .num { color: var(--accent); }
+  .sec-label .ln { flex: 1; height: 1px; background: var(--line); }
+
+  /* discipline tiles */
+  .tiles { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .tile { position: relative; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); padding: 20px; overflow: hidden; transition: border .25s, transform .25s; display: flex; flex-direction: column; gap: 14px; min-height: 168px; }
+  .tile:hover { border-color: color-mix(in srgb, var(--tc) 55%, var(--line)); transform: translateY(-3px); }
+  .tile::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tc); opacity: .8; }
+  .tile-glow { position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--tc); filter: blur(50px); opacity: .12; transition: opacity .3s; }
+  .tile:hover .tile-glow { opacity: .26; }
+  .tile-top { display: flex; align-items: center; justify-content: space-between; }
+  .count { font-family: var(--mono); font-size: 11px; color: var(--tc); border: 1px solid color-mix(in srgb, var(--tc) 35%, transparent); padding: 4px 10px; border-radius: 999px; }
+  .tile h3 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .tile p { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .dist { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .dist > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent); transition: width .9s var(--ease,ease); }
+  .distcap { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--faint); margin-top: 8px; letter-spacing: .02em; }
+  .distcap .pct { color: var(--accent); }
+  .tile .arr { color: var(--faint); font-family: var(--mono); transition: transform .2s; }
+  .tile:hover .arr { color: var(--tc); transform: translateX(3px); }
+
+  /* work / projects */
+  .deploys { display: flex; flex-direction: column; gap: 12px; }
+  .deploy { display: grid; grid-template-columns: 120px 1fr auto; gap: 22px; align-items: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); padding: 18px 20px; transition: border .2s, background .2s; cursor: pointer; }
+  .deploy:hover { border-color: var(--accent); background: var(--bg-3); }
+  .dep-status { font-family: var(--mono); font-size: 11px; display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .live { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+  .rest { background: var(--biz); }
+  .dep-main h3 { font-size: 18px; font-weight: 600; margin-bottom: 3px; letter-spacing: -.01em; }
+  .dep-main p { font-size: 13.5px; color: var(--muted); }
+  .dep-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 300px; }
+  .tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; }
+
+  /* song */
+  .song-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+  .song-panel { border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); padding: 28px; box-shadow: var(--shadow); }
+  .tokens { display: flex; gap: 8px; margin: 16px 0 20px; }
+  .tok { flex: 1; height: 5px; border-radius: 3px; background: var(--line-2); transition: box-shadow .4s; }
+  .tok.used { background: #1DB954; box-shadow: 0 0 12px rgba(29,185,84,.5); }
+  .song-out { min-height: 92px; display: flex; flex-direction: column; gap: 12px; }
+  .spotify { display: inline-flex; align-items: center; gap: 11px; align-self: flex-start; background: #1DB954; color: #04130a; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 999px; box-shadow: 0 8px 24px rgba(29,185,84,.3); transition: transform .2s, filter .2s; }
+  .spotify:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .hit { align-self: flex-start; font-family: var(--mono); font-size: 13px; color: var(--text); border: 1px solid var(--line-2); background: var(--bg-3); padding: 11px 20px; border-radius: 999px; cursor: pointer; transition: border-color .2s; }
+  .hit:hover { border-color: #1DB954; color: #1DB954; }
+
+  /* identity */
+  .identity { display: grid; grid-template-columns: 210px 1fr; gap: 36px; align-items: center; }
+  .face { position: relative; aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); background: linear-gradient(150deg, var(--bg-3), var(--bg-2)); }
+  .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .face .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--faint); font-family: var(--mono); font-size: 11px; text-align: center; padding: 16px; }
+  .face .glyph { font-size: 38px; font-weight: 700; color: var(--accent); letter-spacing: -.04em; }
+  .face .corner { position: absolute; width: 15px; height: 15px; border: 1px solid var(--accent); }
+  .face .c1 { top: 9px; left: 9px; border-right: none; border-bottom: none; }
+  .face .c2 { top: 9px; right: 9px; border-left: none; border-bottom: none; }
+  .face .c3 { bottom: 9px; left: 9px; border-right: none; border-top: none; }
+  .face .c4 { bottom: 9px; right: 9px; border-left: none; border-top: none; }
+  .id-name { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+  .id-meta { font-family: var(--mono); font-size: 13px; color: var(--muted); line-height: 1.9; }
+  .id-meta .lbl { color: var(--faint); }
+  .id-links { display: flex; gap: 12px; margin-top: 18px; }
+
+  footer { padding: 36px 0 56px; border-top: 1px solid var(--line); text-align: center; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  footer .sig { color: var(--muted); margin-top: 8px; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .song-wrap, .identity { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .deploy { grid-template-columns: 1fr; gap: 12px; }
+    .dep-tags { justify-content: flex-start; }
+  }
+  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .bar-right .hide-sm { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="brand"><span class="dot"></span>dominic ross <span class="sub">· michigan</span></div>
+    <div class="bar-right">
+      <a href="pages/timeline.html" class="hide-sm">timeline</a>
+      <a href="pages/projects.html" class="hide-sm">projects</a>
+      <a href="pages/blog.html" class="hide-sm">writing</a>
+      <button class="theme-btn" id="themeBtn"><span id="themeIcon">◐</span> <span id="themeLabel">dark</span></button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="eyebrow">University of Michigan · CS &amp; Cognitive Science</div>
+          <h1 class="head">Welcome to <span class="em">my</span><br />education.</h1>
+          <p class="pitch">I'm studying computer science and cognitive science at Michigan, with minors in business, philosophy, and entrepreneurship. The school ranks top 10 in all five — <em>probably less a flex than an explanation for why I haven't graduated yet</em>. I built this site to make my education something you can actually explore.</p>
+          <div class="cta-row">
+            <a href="pages/timeline.html" class="btn btn-primary">View full timeline <span class="arr">→</span></a>
+            <a href="#disciplines" class="btn btn-ghost">Explore disciplines <span class="arr">↓</span></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="term" id="term">
+            <div class="term-head">
+              <span>search — <span class="t-acc2">dom@portal</span>:~</span>
+              <div class="pips"><span class="pip live"></span><span class="pip"></span><span class="pip"></span></div>
+            </div>
+            <div class="term-body" id="termBody"></div>
+            <div class="term-input-line">
+              <span class="t-prompt">search<span class="tl">~</span>$</span>
+              <input class="term-input" id="termInput" placeholder="ask a question, or type a command…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              <span class="blinky" id="blinky"></span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="k">majors</div><div class="v">02</div></div>
+            <div class="stat"><div class="k">minors</div><div class="v">03</div></div>
+            <div class="stat"><div class="k">disciplines</div><div class="v">06</div></div>
+            <div class="stat"><div class="k">courses</div><div class="v"><b>43</b></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS MARQUEE -->
+      <div class="marq-wrap">
+        <div class="marq-label"><span class="dot" style="animation:none;width:6px;height:6px;background:var(--accent)"></span> skills //</div>
+        <div class="marq-mask"><div class="marq-track" id="marq"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DISCIPLINES -->
+  <section class="block" id="disciplines">
+    <div class="wrap">
+      <div class="sec-label"><span class="num">01</span> explore by discipline <span class="ln"></span> <span id="discMeta"></span></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-label"><span class="num">02</span> selected work <span class="ln"></span> things i've built</div>
+      <div class="deploys" id="deploys"></div>
+    </div>
+  </section>
+
+  <!-- SONG -->
+  <section class="block" id="song">
+    <div class="wrap">
+      <div class="song-wrap">
+        <div>
+          <div class="sec-label"><span class="num">03</span> before you go <span class="ln"></span></div>
+          <h2 style="font-size:32px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px">Want a song rec?</h2>
+          <p style="color:var(--muted);font-size:15px;max-width:32ch">You get three. No re-rolls after that — choose wisely.</p>
+        </div>
+        <div class="song-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)">
+            <span>now playing</span><span id="songCount">0 / 3 used</span>
+          </div>
+          <div class="tokens" id="tokens"></div>
+          <div class="song-out" id="songOut"><button class="hit" id="hitBtn">hit me →</button></div>
+          <div id="prevRecs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTITY -->
+  <section class="block" id="identity">
+    <div class="wrap">
+      <div class="sec-label"><span class="num">04</span> the human <span class="ln"></span> say hello</div>
+      <div class="identity">
+        <div class="face">
+          <img src="assets/headshot.png" alt="Dominic Ross" onerror="this.style.display='none'" />
+          <div class="ph"><span class="glyph">DR</span>drop headshot.jpg<br/>in /assets</div>
+          <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+        </div>
+        <div>
+          <div class="id-name">Dominic Ross</div>
+          <div class="id-meta">
+            <div><span class="lbl">at        </span> University of Michigan · EECS</div>
+            <div><span class="lbl">studying  </span> CS &amp; Cognitive Science · minors in Business, Philosophy, Entrepreneurship</div>
+            <div><span class="lbl">into      </span> building things, and how minds make decisions</div>
+          </div>
+          <div class="id-links">
+            <a href="mailto:michros@umich.edu" class="btn btn-ghost">michros@umich.edu</a>
+            <a href="https://www.linkedin.com/in/dom-ross" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>type <span class="mono" style="color:var(--accent)">help</span> in the search to get around</div>
+    <div class="sig">Dominic Ross · University of Michigan · EECS</div>
+  </footer>
+
+<script src="assets/site-data.js"></script>
+<script>
+// ---------- DATA (single source of truth: assets/site-data.js) ----------
+const DISCIPLINES = Site.DISCIPLINES.map(d=>({ name:d.label, count:Site.countFor(d.key), d:d.desc, slug:d.slug, key:d.key, progress:d.progress, plabel:d.progressLabel }));
+const MAXC = Math.max(...DISCIPLINES.map(d=>d.count));
+const WORK = Site.PROJECTS.map(p=>({ status:p.status, name:p.title, tagline:p.tagline, tags:p.tags, id:p.id }));
+const SONGS = [
+  ['Dance Yrself Clean','LCD Soundsystem','https://open.spotify.com/track/2cmRpmO04TLaKPzmAzySYZ'],
+  ['Out Getting Ribs','King Krule','https://open.spotify.com/track/30JUrbIq4PsRjIvDz8freE'],
+  ["Surf's Up",'The Beach Boys','https://open.spotify.com/track/60c9YLRW2p9o0Dnc48cZoc'],
+  ['I Know','Fiona Apple','https://open.spotify.com/track/0uhYgQQ6WX9rCONnum7Fmw'],
+  ['Sound and Vision','David Bowie','https://open.spotify.com/track/1vP2JEXRsGrFbwOZ0foOQ5'],
+  ['Slomo','Slowdive','https://open.spotify.com/track/0KYOthr76o5GlmYLEfp9OX'],
+  ['No Quarter','Led Zeppelin','https://open.spotify.com/track/0GRBFjza23Im7Xb16c9AaK'],
+  ['Lavender Buds','MF DOOM','https://open.spotify.com/track/5j42r1PmIbM6fZSe11O08C'],
+];
+// Skills marquee — sourced from assets/site-data.js (Site.SKILLS)
+const STACK = Site.SKILLS;
+const RESP = {
+  ai:{a:"He's built a handful of applied projects — Modus AI (a Socratic tutor), a resume-tailoring pipeline, and Cartwise. Type `projects` to see them all.",src:[['Modus AI','work'],['Resume Tailorer','work']]},
+  biz:{a:"Business runs through both study and practice — a Business minor, finance lead for SolStove (helped raise $5,500 in grants), and an entrepreneurial streak across most of his builds.",src:[['Business','disciplines'],['SolStove','work']]},
+  mind:{a:"Through a Cognitive Science major he studies computation, decision-making, and behavior — the 'how minds work' half of his degree.",src:[['Cognitive Science','disciplines']]},
+  fallback:{a:"Not sure I have that exactly — try `disciplines`, `projects`, or `song`. Or reach Dom directly: type `contact`.",src:[]},
+};
+function answerFor(q){const s=q.toLowerCase();if(/\bai\b|project|build|built|made|make|doing|work|create|modus|cartwise|resume|tutor/.test(s))return RESP.ai;if(/business|finance|money|startup|venture|market|solstove/.test(s))return RESP.biz;if(/mind|cognit|behav|brain|think|psych/.test(s))return RESP.mind;return RESP.fallback;}
+
+// ---------- MARQUEE ----------
+// real total courses into the stat strip
+const _cc=document.querySelector('.stats .stat:last-child .v b'); if(_cc) _cc.textContent=Site.totalCourses();
+const _dm=document.getElementById('discMeta'); if(_dm) _dm.textContent=`${Site.DISCIPLINES.length} disciplines · ${Site.totalCourses()} courses`;
+const marqHtml=STACK.map(s=>`<span>${s}</span>`).join('');
+document.getElementById('marq').innerHTML=marqHtml+marqHtml;
+
+// ---------- DISCIPLINE TILES ----------
+document.getElementById('tiles').innerHTML = DISCIPLINES.map(d=>`
+  <a class="tile" style="--tc:var(--accent)" href="pages/discipline.html?slug=${d.slug}">
+    <div class="tile-glow"></div>
+    <div class="tile-top"><span class="count">${d.count} courses</span><span class="arr">→</span></div>
+    <div><h3>${d.name}</h3></div>
+    <p>${d.d}</p>
+    <div class="dist"><i style="width:${Math.round(d.progress*100)}%"></i></div>
+    <div class="distcap"><span>${d.plabel}</span><span class="pct">${Math.round(d.progress*100)}%</span></div>
+  </a>`).join('');
+
+// ---------- WORK ----------
+document.getElementById('deploys').innerHTML = WORK.map(p=>`
+  <a class="deploy" href="pages/project.html?id=${p.id}">
+    <div class="dep-status"><span class="stat-dot ${p.status==='active'?'live':'rest'}"></span>${p.status}</div>
+    <div class="dep-main"><h3>${p.name}</h3><p>${p.tagline}</p></div>
+    <div class="dep-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  </a>`).join('');
+
+// ---------- TERMINAL SEARCH ----------
+const body=document.getElementById('termBody');
+const input=document.getElementById('termInput');
+const term=document.getElementById('term');
+function el(html,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;body.appendChild(d);body.scrollTop=body.scrollHeight;return d;}
+function sp(){el('','t-sp');}
+function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function echo(c){el(`<span class="t-prompt">search<span class="tl">~</span>$</span> <span class="t-echo">${esc(c)}</span>`,'t-row');}
+function jump(sec){const t=document.getElementById(sec);if(t)t.scrollIntoView?null:null;if(t){window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10,behavior:'smooth'});}}
+
+function chips(list){
+  const w=document.createElement('div');w.className='t-chips';
+  list.forEach(c=>{const b=document.createElement('span');b.className='t-chip';b.textContent=c;b.onclick=()=>run(c);w.appendChild(b);});
+  body.appendChild(w);body.scrollTop=body.scrollHeight;
+}
+function cmd_help(){
+  el('<span class="t-mut">commands:</span>');
+  [['ask "…"','answer a question'],['disciplines','jump to the six tracks'],['projects','jump to selected work'],['song','jump to the song rec'],['contact','how to reach him'],['theme','toggle light / dark'],['clear','clear the window']].forEach(([k,v])=>{
+    el(`<span class="t-row"><span class="t-acc" style="min-width:96px;display:inline-block">${k}</span><span class="t-dim">${v}</span></span>`);
+  });
+}
+function cmd_ask(q){
+  const r=answerFor(q);
+  const box=document.createElement('div');box.className='t-ans';
+  box.innerHTML=`<div class="tag">[ answer ]</div><div class="a">${r.a}</div>${r.src.length?`<div class="t-src">${r.src.map(s=>`<a href="#${s[1]}" data-jump="${s[1]}">→ ${s[0]}</a>`).join(' &nbsp; ')}</div>`:''}`;
+  body.appendChild(box);body.scrollTop=body.scrollHeight;
+}
+function listDisc(){DISCIPLINES.forEach((d,i)=>el(`<a class="t-item" href="pages/discipline.html?slug=${d.slug}"><span class="bul">${String(i+1).padStart(2,'0')}</span><span class="nm"><span class="t-b">${d.name}</span> <span class="m">— ${d.count} courses →</span></span></a>`));el('<span class="t-dim">// click any to open · or scroll the section below</span>');jump('disciplines');}
+function listWork(){WORK.forEach(p=>el(`<a class="t-item" href="pages/project.html?id=${p.id}"><span class="bul">${p.status==='active'?'●':'○'}</span><span class="nm"><span class="t-b">${p.name}</span> <span class="m">— ${p.tagline} →</span></span></a>`));el('<span class="t-dim">// click any to open · or scroll the section below</span>');jump('work');}
+function cmd_contact(){el('<span class="t-row"><span class="t-acc" style="min-width:78px;display:inline-block">email</span><a class="t-src" href="mailto:michros@umich.edu" style="color:var(--accent)">michros@umich.edu</a></span>');el('<span class="t-row"><span class="t-acc" style="min-width:78px;display:inline-block">linkedin</span><a class="t-src" href="https://www.linkedin.com/in/dom-ross" target="_blank" rel="noopener" style="color:var(--accent)">/in/dom-ross ↗</a></span>');}
+
+function run(raw){
+  const line=raw.trim();if(!line)return;echo(line);
+  const m=line.match(/^(\w+)(?:\s+(.*))?$/s);
+  const c=(m?m[1]:line).toLowerCase();
+  let arg=m&&m[2]?m[2].trim().replace(/^["']|["']$/g,''):'';
+  switch(c){
+    case 'help': case '?': cmd_help(); break;
+    case 'disciplines': case 'classes': listDisc(); break;
+    case 'projects': case 'work': listWork(); break;
+    case 'song': case 'music': el('<span class="t-dim">→ scrolling to the song rec…</span>'); jump('song'); break;
+    case 'contact': case 'email': cmd_contact(); break;
+    case 'timeline': el('<span class="t-acc2">→ opening full timeline…</span> <a class="t-src" href="pages/timeline.html" style="color:var(--accent)">view</a>'); setTimeout(()=>{location.href='pages/timeline.html';},450); break;
+    case 'theme': toggleTheme(); el('<span class="t-dim">theme toggled</span>'); break;
+    case 'clear': case 'cls': body.innerHTML=''; intro(false); return;
+    case 'ask': case 'search': cmd_ask(arg||'help'); break;
+    default: cmd_ask(line);
+  }
+  sp();input.focus();
+}
+function intro(withChips){
+  el('<span class="t-dim">// search my education — ask a question, or run a command</span>');
+  el('<span class="t-dim">// e.g. </span><span class="t-acc">ask "what has he built?"</span><span class="t-dim"> &nbsp;·&nbsp; </span><span class="t-acc">disciplines</span><span class="t-dim"> &nbsp;·&nbsp; </span><span class="t-acc">help</span>');
+  if(withChips){sp();chips(['What has he built?','How does business fit in?','disciplines','song','contact']);}
+}
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=input.value;input.value='';run(v);}});
+term.addEventListener('click',e=>{ if(!e.target.closest('a')&&!e.target.closest('.t-chip')) input.focus(); });
+// delegated jumps from terminal output (answer source links to on-page sections)
+body.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){const sec=j.getAttribute('data-jump');if(sec&&document.getElementById(sec)){e.preventDefault();jump(sec);}}});
+intro(true);
+
+// ---------- SONG ----------
+const MAX=3; let history=[];
+const tokensEl=document.getElementById('tokens'),songOut=document.getElementById('songOut'),prevRecs=document.getElementById('prevRecs'),songCount=document.getElementById('songCount');
+function renderTokens(){tokensEl.innerHTML=Array.from({length:MAX},(_,i)=>`<div class="tok ${i<history.length?'used':''}"></div>`).join('');songCount.textContent=`${history.length} / ${MAX} used`;}
+function pickSong(){if(history.length>=MAX)return;const avail=SONGS.filter(s=>!history.includes(s));const pick=(avail.length?avail:SONGS)[Math.floor(Math.random()*(avail.length||SONGS.length))];history.push(pick);renderSong();}
+function renderSong(){renderTokens();const cur=history[history.length-1];const done=history.length>=MAX;
+  songOut.innerHTML=`<div style="font-family:var(--mono);font-size:11px;color:var(--faint)">${done?'final rec':'rec '+history.length+' of '+MAX}</div>
+    <a class="spotify" href="${cur[2]}" target="_blank" rel="noopener">♫ ${cur[0]} — ${cur[1]}</a>
+    ${done?'<div style="font-family:var(--mono);font-size:12px;color:var(--muted)">that\u2019s all you get. make it count.</div>':'<button class="hit" id="again">'+(history.length===MAX-1?'last one…':'another one?')+'</button>'}`;
+  if(!done)document.getElementById('again').addEventListener('click',pickSong);
+  if(history.length>1)prevRecs.innerHTML='<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px"><div style="color:var(--faint);margin-bottom:6px">previous</div>'+history.slice(0,-1).map(s=>`<a href="${s[2]}" target="_blank" rel="noopener" style="color:var(--muted);display:block;padding:2px 0">${s[0]} — ${s[1]}</a>`).join('')+'</div>';}
+renderTokens();
+document.getElementById('hitBtn').addEventListener('click',pickSong);
+
+// ---------- THEME ----------
+const root=document.documentElement;
+function setTheme(t){root.classList.add('no-trans');root.setAttribute('data-theme',t);document.getElementById('themeLabel').textContent=t;document.getElementById('themeIcon').textContent=t==='dark'?'◐':'○';try{localStorage.setItem('v2-theme',t);}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('no-trans')));}
+function toggleTheme(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');}
+document.getElementById('themeBtn').addEventListener('click',toggleTheme);
+try{const s=localStorage.getItem('v2-theme');if(s)setTheme(s);}catch(e){}
+</script>
+</body>
+</html>

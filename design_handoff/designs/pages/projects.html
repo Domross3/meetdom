@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projects — Dominic Ross</title>
+<link rel="stylesheet" href="../assets/site.css" />
+<style>
+  .feature { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg-2); box-shadow: var(--shadow); margin-bottom: 22px; }
+  .feature .ftxt { padding: 30px; display: flex; flex-direction: column; }
+  .feature .fside { border-left: 1px solid var(--line); background: linear-gradient(150deg, var(--bg-3), var(--bg-2)); padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; }
+  .pin { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .status-row { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 14px; }
+  .sdot { width: 8px; height: 8px; border-radius: 50%; }
+  .sdot.active { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+  .sdot.paused { background: var(--biz); }
+  .feature h2 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 10px; }
+  .feature .tl { font-size: 16px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+  .feature .desc { font-size: 14.5px; color: var(--muted); line-height: 1.6; margin-bottom: auto; }
+  .metaline { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pcard { display: flex; flex-direction: column; padding: 24px; cursor: pointer; }
+  .pcard h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px; }
+  .pcard .tl { font-size: 14.5px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; flex: 1; }
+  .pcard .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .pcard:hover .foot .go { color: var(--accent); }
+  .pcard .go .arr { transition: transform .2s; display: inline-block; }
+  .pcard:hover .go .arr { transform: translateX(3px); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature .fside { border-left: none; border-top: 1px solid var(--line); } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <main class="wrap wrap-wide">
+    <div class="page-head">
+      <div class="eyebrow">What I've built</div>
+      <h1>Selected Work</h1>
+      <p class="lead">Projects where an idea actually shipped — tutors, pipelines, ventures. <em>Some are live, one's on pause, all are real.</em></p>
+    </div>
+    <div id="feature"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script src="../assets/site-data.js"></script>
+  <script>
+    Site.mountChrome('projects');
+    const sdot=s=>`<span class="sdot ${s}"></span>${s==='active'?'live':s}`;
+    const pinned = Site.PROJECTS.find(p=>p.pinned);
+    const rest = Site.PROJECTS.filter(p=>!p.pinned);
+
+    document.getElementById('feature').innerHTML = `
+      <a class="feature" href="project.html?id=${pinned.id}">
+        <div class="ftxt">
+          <div class="pin"><span class="dot" style="position:static"></span> Pinned · the one I'm proudest of</div>
+          <div class="status-row">${sdot(pinned.status)} · started ${Site.fmtMonth(pinned.start)}</div>
+          <h2>${pinned.title}</h2>
+          <div class="tl">${pinned.tagline}</div>
+          <div class="desc">${Site.esc(pinned.description).slice(0,240)}…</div>
+          <div class="chips">${Site.discChips(pinned.disc)}</div>
+        </div>
+        <div class="fside">
+          <div class="metaline">// stack</div>
+          <div class="tags">${pinned.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+          <div class="metaline" style="margin-top:8px">${pinned.repo?'↗ repo · ':''}${pinned.link?'↗ live demo':''}</div>
+          <span class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:10px">Read the story <span class="arr">→</span></span>
+        </div>
+      </a>`;
+
+    document.getElementById('grid').innerHTML = rest.map(p=>`
+      <a class="card pcard" href="project.html?id=${p.id}">
+        <div class="status-row">${sdot(p.status)} · ${Site.fmtMonth(p.start)}</div>
+        <h3>${p.title}</h3>
+        <div class="tl">${p.tagline}</div>
+        <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="foot"><span>${p.disc.map(k=>Site.disc(k).label).join(' · ')}</span><span class="go">view <span class="arr">→</span></span></div>
+      </a>`).join('');
+  </script>
+</body>
+</html>

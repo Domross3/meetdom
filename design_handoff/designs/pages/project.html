@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project — Dominic Ross</title>
+<link rel="stylesheet" href="../assets/site.css" />
+<style>
+  .phead { padding: 40px 0 26px; }
+  .status-row { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .sdot { width: 8px; height: 8px; border-radius: 50%; }
+  .sdot.active { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+  .sdot.paused { background: var(--biz); }
+  .phead h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -.03em; line-height: 1.02; margin-bottom: 14px; }
+  .phead .tl { font-size: 19px; color: var(--muted); line-height: 1.4; max-width: 50ch; margin-bottom: 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .body { display: grid; grid-template-columns: 1fr 300px; gap: 44px; align-items: start; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 8px; }
+  .prose p { font-size: 16px; color: var(--text); line-height: 1.72; margin-bottom: 20px; }
+  .prose .lede { font-size: 18px; color: var(--text); }
+  .prose h2 { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 8px 0 14px; }
+  aside.side { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 22px; }
+  .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); padding: 18px; }
+  .panel .pl { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+  .panel .row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12.5px; padding: 5px 0; }
+  .panel .row .k { color: var(--faint); }
+  .reslist a { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--muted); padding: 9px 0; border-bottom: 1px solid var(--line); transition: color .2s, padding .2s; }
+  .reslist a:last-child { border-bottom: none; }
+  .reslist a:hover { color: var(--accent); padding-left: 6px; }
+  .gallery { display: grid; gap: 14px; margin: 14px 0 30px; }
+  .gallery figure { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-2); }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .caveat { font-size: 13px; color: var(--faint); font-style: italic; margin-top: 8px; line-height: 1.5; }
+  .nextprev { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; padding-top: 24px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .nextprev a { color: var(--muted); } .nextprev a:hover { color: var(--accent); }
+  @media (max-width: 820px) { .body { grid-template-columns: 1fr; } aside.side { position: static; } }
+</style>
+</head>
+<body>
+  <main class="wrap" id="root"></main>
+  <script src="../assets/site-data.js"></script>
+  <script>
+    Site.mountChrome('projects');
+    const id = Site.param('id') || Site.PROJECTS[0].id;
+    const p = Site.project(id);
+    const root = document.getElementById('root');
+    if(!p){ root.innerHTML = `<div class="page-head"><h1>Project not found</h1><p class="lead"><a class="accent" href="projects.html">← back to all projects</a></p></div>`; }
+    else {
+      const idx = Site.PROJECTS.indexOf(p);
+      const prev = Site.PROJECTS[(idx-1+Site.PROJECTS.length)%Site.PROJECTS.length];
+      const next = Site.PROJECTS[(idx+1)%Site.PROJECTS.length];
+      const sdot = `<span class="sdot ${p.status}"></span>${p.status==='active'?'live':p.status}`;
+      const gallery = (p.images&&p.images.length) ? `<div class="gallery">${p.images.map(im=>`<figure><img src="${im.src}" alt="${Site.esc(im.caption||p.title)}" loading="lazy" onerror="this.closest('figure').style.display='none'"/>${im.caption?`<figcaption>${Site.esc(im.caption)}</figcaption>`:''}</figure>`).join('')}</div>` : '';
+      root.innerHTML = `
+        <div class="crumbs" style="padding-top:34px"><a href="../Homepage.html">home</a><span class="sep">/</span><a href="projects.html">projects</a><span class="sep">/</span><span>${Site.esc(p.title)}</span></div>
+        <div class="phead">
+          <div class="status-row">${sdot} · started ${Site.fmtMonth(p.start)}</div>
+          <h1>${Site.esc(p.title)}</h1>
+          <div class="tl">${Site.esc(p.tagline)}</div>
+          <div class="chips">${Site.discChips(p.disc)}</div>
+          <div class="actions">
+            ${p.link?`<a class="btn btn-primary" href="${p.link}" target="_blank" rel="noopener">Live demo <span class="arr">↗</span></a>`:''}
+            ${p.repo?`<a class="btn btn-ghost" href="${p.repo}" target="_blank" rel="noopener">Repository ↗</a>`:''}
+          </div>
+        </div>
+        <div class="body">
+          <div class="prose">
+            ${gallery}
+            <p class="lede">${Site.esc(p.description)}</p>
+            ${p.details?`<h2>How it works</h2><p>${Site.esc(p.details)}</p>`:''}
+            ${p.linkCaveats?`<p class="caveat">${Site.esc(p.linkCaveats)}</p>`:''}
+            <div class="nextprev"><a href="project.html?id=${prev.id}">← ${Site.esc(prev.title)}</a><a href="project.html?id=${next.id}">${Site.esc(next.title)} →</a></div>
+          </div>
+          <aside class="side">
+            <div class="panel">
+              <div class="pl">Details</div>
+              <div class="row"><span class="k">status</span><span>${p.status==='active'?'live':p.status}</span></div>
+              <div class="row"><span class="k">started</span><span>${Site.fmtMonth(p.start)}</span></div>
+              <div class="row"><span class="k">fields</span><span>${p.disc.map(k=>Site.disc(k).label).join(', ')}</span></div>
+            </div>
+            <div class="panel">
+              <div class="pl">Stack</div>
+              <div class="chips" style="margin:0">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+            </div>
+            ${(p.resources&&p.resources.length)?`<div class="panel"><div class="pl">Resources</div><div class="reslist">${p.resources.map(r=>`<a href="${r.url}" target="_blank" rel="noopener">${Site.esc(r.label)} <span>↗</span></a>`).join('')}</div></div>`:''}
+          </aside>
+        </div>`;
+      document.title = p.title + ' — Dominic Ross';
+    }
+  </script>
+</body>
+</html>

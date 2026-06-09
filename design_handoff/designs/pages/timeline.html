@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Timeline — Dominic Ross</title>
+<link rel="stylesheet" href="../assets/site.css" />
+<style>
+  .tl-top { padding: 48px 0 14px; }
+  .tl-stats { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); font-family: var(--mono); overflow: hidden; }
+  .tl-stats .s { padding: 20px 22px; border-right: 1px solid var(--line); }
+  .tl-stats .s:last-child { border-right: none; }
+  .tl-stats .k { font-size: 10px; color: var(--faint); letter-spacing: .12em; text-transform: uppercase; }
+  .tl-stats .v { font-size: 26px; color: var(--text); margin-top: 5px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .tl-stats .v b { color: var(--accent-2); font-weight: 600; }
+
+  .tl-layout { display: grid; grid-template-columns: 270px 1fr; gap: 42px; align-items: start; padding: 28px 0 20px; }
+  .rail { position: sticky; top: 78px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; display: flex; flex-direction: column; gap: 22px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; padding-right: 4px; }
+  .rail::-webkit-scrollbar { width: 7px; }
+  .rail::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
+  .rlabel { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+
+  /* now reading */
+  .nowread .v { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+  .nowread .v small { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 400; margin-left: 4px; }
+
+  /* progress bars */
+  .pbar { margin-bottom: 4px; }
+  .pbar.total { padding-bottom: 16px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .pb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .pb-top .nm { font-size: 12px; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .pb-top .ct { font-family: var(--mono); font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+  .track { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .track > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent); transition: width .45s var(--ease-mystic, cubic-bezier(.4,0,.2,1)); }
+  .pbar.full .track > i { background: var(--accent-2); box-shadow: 0 0 10px color-mix(in srgb, var(--accent-2) 55%, transparent); }
+  .pbar.full .ct { color: var(--accent-2); }
+
+  /* discipline rows double as the filter */
+  .drow { cursor: pointer; padding: 10px 9px; margin: 0 -9px; border-radius: 9px; border: 1px solid transparent; transition: background-color .18s, border-color .18s; }
+  .drow:hover { background: var(--bg-2); }
+  .drow.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .drow .nm { transition: color .18s; }
+  .drow:hover .nm { color: var(--text); }
+  .filt-all { font-family: var(--mono); font-size: 11.5px; color: var(--muted); cursor: pointer; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: border-color .2s, color .2s, background-color .2s; margin-bottom: 8px; }
+  .filt-all:hover { color: var(--text); border-color: var(--line-2); }
+  .filt-all.on { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+  .filt-hint { font-family: var(--mono); font-size: 10.5px; color: var(--faint); margin-top: 8px; }
+
+  /* jump-to */
+  .jump { display: flex; flex-direction: column; gap: 2px; }
+  .jump a { font-family: var(--mono); font-size: 12px; color: var(--faint); padding: 4px 0; border-left: 2px solid transparent; padding-left: 12px; transition: color .2s, border-color .2s; }
+  .jump a:hover { color: var(--muted); }
+  .jump a.active { color: var(--text); border-left-color: var(--accent); }
+
+  /* spine */
+  .spine { position: relative; border-left: 1px solid var(--line); margin-left: 6px; }
+  .sem { position: relative; padding: 0 0 14px 30px; }
+  .sem-head { position: relative; padding: 26px 0 14px; }
+  .sem-head::before { content: ""; position: absolute; left: -36px; top: 32px; width: 11px; height: 11px; border-radius: 50%; background: var(--line-2); box-shadow: 0 0 0 4px var(--bg); transition: background-color .3s, box-shadow .3s; }
+  .sem.active .sem-head::before { background: var(--accent); box-shadow: 0 0 0 4px var(--bg), var(--glow); }
+  .sem-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -.01em; transition: color .3s; }
+  .sem.active .sem-head h2 { color: var(--accent); }
+  .sem-head .meta { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 3px; }
+  .course { position: relative; padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 96px 1fr; gap: 16px; transition: opacity .3s; }
+  .course::before { content: ""; position: absolute; left: -34px; top: 21px; width: 7px; height: 7px; border-radius: 50%; background: var(--cc, var(--muted)); }
+  .course .code { font-family: var(--mono); font-size: 12.5px; color: var(--cc, var(--muted)); padding-top: 1px; }
+  .course .cmain h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 5px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .course .cr { font-family: var(--mono); font-size: 11px; color: var(--faint); font-weight: 400; white-space: nowrap; }
+  .course .note { font-size: 14px; color: var(--muted); line-height: 1.55; max-width: 62ch; }
+  .course .chips { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .course.long .cmain { cursor: pointer; }
+  .course .longtxt { display: none; margin-top: 10px; padding: 12px 14px; border-left: 2px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 13.5px; color: var(--text); line-height: 1.6; }
+  .course.open .longtxt { display: block; }
+  .course .expand { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-top: 8px; display: inline-block; }
+  .course.dim { opacity: .24; }
+
+  @media (max-width: 860px) {
+    .tl-layout { grid-template-columns: 1fr; }
+    .rail { position: static; max-height: none; overflow: visible; }
+    .course { grid-template-columns: 80px 1fr; gap: 12px; }
+  }
+  @media (max-width: 560px) { .tl-stats { grid-template-columns: repeat(2,1fr); } .tl-stats .s:nth-child(2){border-right:none;} }
+</style>
+</head>
+<body>
+  <main class="wrap wrap-wide">
+    <div class="tl-top">
+      <div class="tl-stats" id="tlStats"></div>
+    </div>
+
+    <div class="tl-layout">
+      <aside class="rail">
+        <div class="nowread">
+          <div class="rlabel">Now reading</div>
+          <div class="v" id="nowRead">—</div>
+        </div>
+
+        <div>
+          <div class="rlabel">Progress as you scroll</div>
+          <div class="pbar total" id="pTotal">
+            <div class="pb-top"><span class="nm">Total credits</span><span class="ct" id="pTotalCt">—</span></div>
+            <div class="track"><i></i></div>
+          </div>
+          <div id="pBars"></div>
+          <div class="filt-hint">Click a discipline to isolate its track ↑</div>
+        </div>
+
+        <div>
+          <div class="rlabel">Jump to semester</div>
+          <div class="jump" id="jump"></div>
+        </div>
+      </aside>
+
+      <div class="spine" id="spine"></div>
+    </div>
+  </main>
+
+  <script src="../assets/site-data.js"></script>
+  <script>
+    Site.mountChrome('timeline');
+    const spine=document.getElementById('spine'), jump=document.getElementById('jump');
+    const pBars=document.getElementById('pBars'), nowRead=document.getElementById('nowRead');
+    const pTotal=document.getElementById('pTotal'), pTotalCt=document.getElementById('pTotalCt');
+    const GRAD=120;
+    let filter='all', activeIndex=0;
+
+    // ── totals (credit-weighted) per discipline + required credits per degree ──
+    const DTOTAL={}; Site.DISCIPLINES.forEach(d=>{ DTOTAL[d.key]=Site.coursesForDiscipline(d.key).reduce((s,c)=>s+c.credits,0); });
+    const REQ = { CS:55, CogSci:27, Business:19, Philosophy:15, Entrepreneurship:15, Extracurricular:0 };
+
+    // stat strip
+    const years = Site.COURSES.map(c=>c.year);
+    const span = `${Math.min(...years)}<b>→</b>${String(Math.max(...years)).slice(2)}`;
+    document.getElementById('tlStats').innerHTML = `
+      <div class="s"><div class="k">courses</div><div class="v">${Site.totalCourses()}</div></div>
+      <div class="s"><div class="k">credits</div><div class="v">${Site.totalCredits()}</div></div>
+      <div class="s"><div class="k">disciplines</div><div class="v">0${Site.DISCIPLINES.length}</div></div>
+      <div class="s"><div class="k">span</div><div class="v">${span}</div></div>`;
+
+    // ── discipline progress rows (these ARE the filter) ──
+    pBars.innerHTML = `<div class="filt-all on" data-key="all">◇ all disciplines</div>` +
+      Site.DISCIPLINES.map(d=>`
+        <div class="pbar drow" data-key="${d.key}">
+          <div class="pb-top"><span class="nm">${d.label}</span><span class="ct" data-ct="${d.key}">—</span></div>
+          <div class="track"><i data-fill="${d.key}"></i></div>
+        </div>`).join('');
+    pBars.addEventListener('click',e=>{
+      const row=e.target.closest('[data-key]'); if(!row) return;
+      filter = row.dataset.key;
+      pBars.querySelectorAll('[data-key]').forEach(r=>r.classList.toggle('on', r===row));
+      applyFilter();
+    });
+
+    let semNodes=[];
+    function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-'); }
+    function firstDisc(c){ return c.disc[0]; }
+
+    function render(){
+      const sems = Site.semesters('newest');   // newest up top, always
+      let html='', jhtml='';
+      sems.forEach((s,i)=>{
+        const id = slug(s.label)+'-'+i;
+        const credits = s.courses.reduce((a,c)=>a+c.credits,0);
+        jhtml += `<a href="#${id}" data-idx="${i}">${s.label}</a>`;
+        html += `<section class="sem" id="${id}" data-idx="${i}"><div class="sem-head"><h2>${s.label}</h2><div class="meta">${s.courses.length} courses · ${credits} credits</div></div>`;
+        s.courses.forEach(c=>{
+          const d = Site.disc(firstDisc(c));
+          const cc = d ? 'var(--accent)' : 'var(--faint)';
+          html += `<article class="course ${c.long?'long':''}" data-disc="${c.disc.join(' ')}" style="--cc:${cc}">
+            <div class="code">${Site.esc(c.code)}</div>
+            <div class="cmain">
+              <h3>${Site.esc(c.name)} <span class="cr">${c.credits} cr</span></h3>
+              <div class="note">${Site.esc(c.note||'')}</div>
+              ${c.disc.length?`<div class="chips">${Site.discChips(c.disc)}</div>`:''}
+              ${c.long?`<span class="expand">+ read more</span><div class="longtxt">${Site.esc(c.long)}</div>`:''}
+            </div>
+          </article>`;
+        });
+        html += `</section>`;
+      });
+      spine.innerHTML = html;
+      jump.innerHTML = jhtml;
+      semNodes = sems.map((s,i)=>({ label:s.label, courses:s.courses, el:document.getElementById(slug(s.label)+'-'+i) }));
+      wireExpands(); wireJump(); observe(); applyFilter(); updateProgress();
+    }
+    function applyFilter(){
+      spine.querySelectorAll('.course').forEach(c=>{
+        const has = filter==='all' || (c.dataset.disc||'').split(' ').includes(filter);
+        c.classList.toggle('dim', !has);
+      });
+    }
+    function wireExpands(){
+      spine.querySelectorAll('.course.long .cmain').forEach(m=>{
+        m.addEventListener('click',()=>{ const c=m.closest('.course'); c.classList.toggle('open'); const e=c.querySelector('.expand'); if(e) e.textContent=c.classList.contains('open')?'– show less':'+ read more'; });
+      });
+    }
+    function wireJump(){
+      jump.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const t=document.getElementById(a.getAttribute('href').slice(1)); if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'}); }));
+    }
+
+    // ── scroll-driven cumulative progress (faithful to the original) ──
+    // newest-first: the cumulative total "as of the semester you're reading" =
+    // that semester plus every OLDER one below it (slice from activeIndex onward).
+    function updateProgress(){
+      const tail = semNodes.slice(activeIndex);
+      const acc={}; Object.keys(DTOTAL).forEach(k=>acc[k]=0); let totalCr=0;
+      tail.forEach(s=>s.courses.forEach(c=>{ totalCr+=c.credits; c.disc.forEach(k=>{ if(acc[k]!=null) acc[k]+=c.credits; }); }));
+      // total credits bar (degree progress, capped at grad requirement)
+      const tpct = Math.min(totalCr/GRAD*100,100);
+      pTotal.querySelector('i').style.width = tpct+'%';
+      pTotalCt.textContent = `${totalCr}/${GRAD} cr`;
+      pTotal.classList.toggle('full', totalCr>=GRAD);
+      // per-discipline — measured against REQUIRED credits per degree (Extracurricular has none → fills toward its all-time total)
+      Site.DISCIPLINES.forEach(d=>{
+        const v=acc[d.key]||0, req=REQ[d.key]||0;
+        const target = req>0 ? req : (DTOTAL[d.key]||1);
+        const pct=Math.min(v/target*100,100);
+        const fill=pBars.querySelector(`[data-fill="${d.key}"]`);
+        const ct=pBars.querySelector(`[data-ct="${d.key}"]`);
+        if(fill) fill.style.width=pct+'%';
+        if(ct) ct.textContent = req>0 ? `${v}/${req} cr` : `${v} cr`;
+        const row=fill?fill.closest('.pbar'):null;
+        const done = req>0 ? v>=req : (v>0 && v>=(DTOTAL[d.key]||0));
+        if(row) row.classList.toggle('full', done);
+      });
+      // now reading + active highlights
+      const cur = semNodes[activeIndex];
+      if(cur){ nowRead.innerHTML = `${cur.label}`; }
+      semNodes.forEach((s,i)=>s.el && s.el.classList.toggle('active', i===activeIndex));
+      jump.querySelectorAll('a').forEach(a=>a.classList.toggle('active', +a.dataset.idx===activeIndex));
+    }
+
+    let io;
+    function observe(){
+      if(io) io.disconnect();
+      const seen=new Set();
+      io=new IntersectionObserver(entries=>{
+        entries.forEach(en=>{ const i=+en.target.dataset.idx; if(en.isIntersecting) seen.add(i); else seen.delete(i); });
+        if(seen.size){ const mx=Math.max(...seen); if(mx!==activeIndex){ activeIndex=mx; updateProgress(); } }
+      },{ rootMargin:'-12% 0px -12% 0px', threshold:0 });
+      semNodes.forEach(s=>s.el && io.observe(s.el));
+    }
+
+    render();
+  </script>
+</body>
+</html>
