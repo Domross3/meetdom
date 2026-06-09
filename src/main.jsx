@@ -1,6 +1,8 @@
 import './index.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { ThemeProvider } from '@/components/layout/ThemeProvider'
 
 const rootElement = document.getElementById('root')
 
@@ -41,7 +43,16 @@ async function bootstrap() {
 
     createRoot(rootElement).render(
       <StrictMode>
-        <App />
+        <BrowserRouter
+          future={{
+            v7_startTransition: true,
+            v7_relativeSplatPath: true,
+          }}
+        >
+          <ThemeProvider>
+            <App />
+          </ThemeProvider>
+        </BrowserRouter>
       </StrictMode>
     )
   } catch (error) {

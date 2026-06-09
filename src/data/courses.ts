@@ -472,6 +472,34 @@ const courses: Course[] = [
     longAnnotation: '',
   },
 
+  // ─── Spring/Summer 2025 ────────────────────────────────────────────────────
+  {
+    id: 'aalto-international-strategy-spring-2025',
+    code: 'AALTO',
+    name: 'International Strategy',
+    disciplines: ['Business'],
+    semester: 'Spring/Summer',
+    year: 2025,
+    transferCredit: false,
+    credits: 3,
+    shortAnnotation:
+      'Studied how European companies and countries approach international strategy at Aalto University in Finland.',
+    longAnnotation: '',
+  },
+  {
+    id: 'toyoda-gosei-internship-spring-2025',
+    code: 'INTERNSHIP',
+    name: 'Technical Sales Planning Intern · Toyoda Gosei',
+    disciplines: ['Business', 'CS'],
+    semester: 'Spring/Summer',
+    year: 2025,
+    transferCredit: false,
+    credits: 0,
+    shortAnnotation:
+      'Worked in technical sales planning using Excel, SQL, and Power Automate. The Aalto course was the academic credit attached to this experience.',
+    longAnnotation: '',
+  },
+
   // ─── Fall 2025 ─────────────────────────────────────────────────────────────
   {
     id: 'entr-490-elp-action-fall-2025',

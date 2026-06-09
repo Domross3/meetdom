@@ -59,12 +59,12 @@ export const posts: Post[] = [
     ],
   },
   {
-    id: 'umich-company-presentation',
-    title: 'Company Presentation — University of Michigan',
-    subtitle: 'A presentation I gave at UMich analyzing Anthropic in mid-March 2026.',
+    id: 'anthropic-presentation',
+    title: 'Anthropic',
+    subtitle: 'A University of Michigan presentation analyzing Anthropic in March 2026.',
     thumbnail: 'https://img.youtube.com/vi/jP5Iwq4oaD8/maxresdefault.jpg',
     date: '2026-03-16',
-    tags: ['Entrepreneurship', 'UMich'],
-    videoUrl: 'https://www.youtube.com/embed/jP5Iwq4oaD8?vq=hd2160&rel=0',
+    tags: ['AI', 'UMich', 'Anthropic'],
+    videoUrl: 'https://www.youtube.com/embed/jP5Iwq4oaD8?rel=0',
   },
 ]

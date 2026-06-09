@@ -1,218 +1,126 @@
-import { useParams, Link } from 'react-router-dom'
-import { projects } from '@/data/projects'
-import { DISCIPLINE_COLORS } from '@/utils/courseHelpers'
-
-const statusLabel = {
-  'in-progress': 'In Progress',
-  completed: 'Completed',
-  paused: 'Paused',
-}
-
-const statusColor = {
-  'in-progress': 'bg-blue-100 text-blue-700',
-  completed: 'bg-green-100 text-green-700',
-  paused: 'bg-amber-100 text-amber-700',
-}
-
-const disciplineLabel = {
-  CS: 'Computer Science',
-  CogSci: 'Cognitive Science',
-  Business: 'Business',
-  Philosophy: 'Philosophy',
-  Entrepreneurship: 'Entrepreneurship',
-  Extracurricular: 'Extracurricular',
-}
-
-function formatDate(dateStr) {
-  const [year, month] = dateStr.split('-')
-  const date = new Date(Number(year), Number(month) - 1)
-  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-}
+import { Link, useParams } from 'react-router-dom'
+import { discipline, formatMonth, projects } from '@/data/site'
+import { DisciplineChips } from '@/pages/ProjectsPage'
 
 export default function ProjectDetailPage() {
   const { id } = useParams()
-  const project = projects.find((p) => p.id === id)
+  const project = projects.find((item) => item.id === id)
 
   if (!project) {
     return (
-      <main className="pt-36 px-6">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-muted-foreground">Project not found.</p>
-          <Link to="/projects" className="text-sm text-foreground hover:underline mt-4 inline-block">
-            ← Back to projects
-          </Link>
-        </div>
+      <main id="main-content" className="wrap page-not-found">
+        <h1>Project not found</h1>
+        <Link to="/projects">← all projects</Link>
       </main>
     )
   }
 
+  const index = projects.indexOf(project)
+  const previous = projects[(index - 1 + projects.length) % projects.length]
+  const next = projects[(index + 1) % projects.length]
+
   return (
-    <main className="pt-36 pb-24 px-6">
-      <div className="max-w-4xl mx-auto">
-        {/* Back link */}
-        <Link
-          to="/projects"
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors mb-8 inline-flex items-center gap-1"
-        >
-          ← All projects
-        </Link>
+    <main id="main-content" className="wrap">
+      <div className="breadcrumbs">
+        <Link to="/">home</Link>
+        <span>/</span>
+        <Link to="/projects">projects</Link>
+        <span>/</span>
+        <span>{project.title}</span>
+      </div>
 
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mt-6 mb-6">
-          <div>
-            <h1 className="font-display text-4xl lg:text-5xl font-semibold tracking-tight text-foreground mb-2">
-              {project.title}
-            </h1>
-            <p className="text-lg text-muted-foreground">{project.tagline}</p>
-          </div>
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <span className="text-sm text-muted-foreground">{formatDate(project.startDate)}</span>
-            <span className={`text-sm font-medium px-3 py-1.5 rounded-full ${statusColor[project.status]}`}>
-              {statusLabel[project.status]}
-            </span>
-          </div>
+      <header className="project-detail-header">
+        <div className="project-status-line">
+          <span className={`project-status-dot ${project.status}`} />
+          {project.status} · started {formatMonth(project.startDate)}
         </div>
-
-        {/* Discipline tags */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.disciplines.map((d) => {
-            const colors = DISCIPLINE_COLORS[d]
-            return (
-              <span
-                key={d}
-                className={`text-xs font-medium px-2.5 py-1 rounded-full ${colors.bg} ${colors.text}`}
-              >
-                {disciplineLabel[d]}
-              </span>
-            )
-          })}
-        </div>
-
-        {/* Skill tags */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs font-medium bg-secondary text-secondary-foreground px-2.5 py-1 rounded-full"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Divider */}
-        <hr className="border-border mb-10" />
-
-        {/* Description */}
-        <div className="prose prose-sm max-w-none">
-          <p className="text-base text-foreground leading-relaxed mb-6">
-            {project.description}
-          </p>
-          {project.details && (
-            <p className="text-base text-muted-foreground leading-relaxed mb-8">
-              {project.details}
-            </p>
+        <h1>{project.title}</h1>
+        <p>{project.tagline}</p>
+        <DisciplineChips keys={project.disciplines} />
+        <div className="button-row">
+          {project.link && (
+            <a className="btn btn-primary" href={project.link} target="_blank" rel="noreferrer">
+              Live demo ↗
+            </a>
+          )}
+          {project.repo && (
+            <a className="btn btn-ghost" href={project.repo} target="_blank" rel="noreferrer">
+              Repository ↗
+            </a>
           )}
         </div>
+      </header>
 
-        {/* Links */}
-        {(project.link || project.repo) && (
-          <div className="flex gap-4 mb-10">
-            {project.link && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium bg-foreground text-background rounded-full px-5 py-2.5 hover:bg-foreground/90 transition-colors"
-              >
-                Visit project →
-              </a>
-            )}
-            {project.repo && (
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium border border-border rounded-full px-5 py-2.5 hover:border-foreground/30 transition-colors"
-              >
-                GitHub →
-              </a>
-            )}
+      <div className="project-detail-layout">
+        <article className="project-prose">
+          {project.images?.length > 0 && (
+            <div className="project-gallery">
+              {project.images.map((image) => (
+                <figure key={image.src}>
+                  <img src={image.src} alt={image.caption || project.title} loading="lazy" />
+                  {image.caption && <figcaption>{image.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+          <p className="project-lede">{project.description}</p>
+          {project.details && (
+            <>
+              <h2>How it works</h2>
+              <p>{project.details}</p>
+            </>
+          )}
+          {project.linkCaveats && <p className="project-caveat">{project.linkCaveats}</p>}
+
+          <nav className="project-next-prev" aria-label="Other projects">
+            <Link to={`/projects/${previous.id}`}>← {previous.title}</Link>
+            <Link to={`/projects/${next.id}`}>{next.title} →</Link>
+          </nav>
+        </article>
+
+        <aside className="project-sidebar">
+          <div className="side-panel">
+            <div className="panel-label">Details</div>
+            <div className="panel-row">
+              <span>status</span>
+              <span>{project.status}</span>
+            </div>
+            <div className="panel-row">
+              <span>started</span>
+              <span>{formatMonth(project.startDate)}</span>
+            </div>
+            <div className="panel-row">
+              <span>fields</span>
+              <span>
+                {project.disciplines.map((key) => discipline(key)?.label).join(', ')}
+              </span>
+            </div>
           </div>
-        )}
 
-        {project.linkCaveats && (
-          <p className="text-xs text-muted-foreground -mt-6 mb-10 italic">
-            {project.linkCaveats}
-          </p>
-        )}
-
-        {/* Resources */}
-        {project.resources && project.resources.length > 0 && (
-          <div className="mb-10">
-            <h2 className="text-lg font-semibold text-foreground mb-4">Resources</h2>
-            <div className="flex flex-wrap gap-3">
-              {project.resources.map((r, i) => (
-                <a
-                  key={i}
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium border border-border rounded-full px-5 py-2.5 hover:border-foreground/30 hover:bg-secondary transition-all duration-200"
-                >
-                  {r.label} ↗
-                </a>
+          <div className="side-panel">
+            <div className="panel-label">Stack</div>
+            <div className="tag-list">
+              {project.tags.map((tag) => (
+                <span className="tag" key={tag}>
+                  {tag}
+                </span>
               ))}
             </div>
           </div>
-        )}
 
-        {/* Image gallery */}
-        {project.images && project.images.length > 0 && (
-          <div>
-            <h2 className="text-lg font-semibold text-foreground mb-6">Gallery</h2>
-
-            {/* Hero image — first photo gets full width */}
-            <figure className="mb-6">
-              <div className="rounded-2xl overflow-hidden border border-border bg-muted shadow-sm">
-                <img
-                  src={project.images[0].src}
-                  alt={project.images[0].caption || `${project.title} photo 1`}
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-              {project.images[0].caption && (
-                <figcaption className="text-sm text-muted-foreground mt-3 text-center italic">
-                  {project.images[0].caption}
-                </figcaption>
-              )}
-            </figure>
-
-            {/* Remaining images in a grid */}
-            {project.images.length > 1 && (
-              <div className={`grid gap-5 ${project.images.length - 1 === 1 ? 'grid-cols-1 max-w-2xl mx-auto' : 'grid-cols-1 sm:grid-cols-2'}`}>
-                {project.images.slice(1).map((img, i) => (
-                  <figure key={i + 1} className="group">
-                    <div className="rounded-2xl overflow-hidden border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-md">
-                      <div className="aspect-[4/3] overflow-hidden">
-                        <img
-                          src={img.src}
-                          alt={img.caption || `${project.title} photo ${i + 2}`}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    </div>
-                    {img.caption && (
-                      <figcaption className="text-sm text-muted-foreground mt-3 px-1 text-center italic">
-                        {img.caption}
-                      </figcaption>
-                    )}
-                  </figure>
+          {project.resources?.length > 0 && (
+            <div className="side-panel">
+              <div className="panel-label">Resources</div>
+              <div className="resource-list">
+                {project.resources.map((resource) => (
+                  <a key={resource.url} href={resource.url} target="_blank" rel="noreferrer">
+                    {resource.label} <span>↗</span>
+                  </a>
                 ))}
               </div>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+        </aside>
       </div>
     </main>
   )

@@ -1,65 +1,113 @@
-import { useParams, Link } from 'react-router-dom'
-import { getDisciplineBySlug } from '@/utils/courseHelpers'
-import { useCoursesByDiscipline } from '@/hooks/useCourses'
-import DisciplineHeader from '@/components/discipline/DisciplineHeader'
-import CourseCard from '@/components/discipline/CourseCard'
-import { projects } from '@/data/projects'
+import { Link, useParams } from 'react-router-dom'
+import {
+  DISCIPLINES,
+  coursesForDiscipline,
+  disciplineBySlug,
+  projectsForDiscipline,
+  totalCredits,
+} from '@/data/site'
 
 export default function DisciplinePage() {
   const { slug } = useParams()
-  const discipline = getDisciplineBySlug(slug ?? '')
-  const courses = useCoursesByDiscipline(discipline?.key ?? '')
-  const relatedProjects = discipline
-    ? projects.filter((p) => p.disciplines.includes(discipline.key))
-    : []
+  const item = disciplineBySlug(slug)
 
-  // Graceful 404 for unknown slugs
-  if (!discipline) {
+  if (!item) {
     return (
-      <main className="pt-36 px-6">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-muted-foreground">Discipline not found.</p>
-        </div>
+      <main id="main-content" className="wrap page-not-found">
+        <h1>Discipline not found</h1>
+        <Link to="/disciplines">← all disciplines</Link>
       </main>
     )
   }
 
-  return (
-    <main>
-      <DisciplineHeader discipline={discipline} courseCount={courses.length} />
+  const disciplineCourses = coursesForDiscipline(item.key)
+  const relatedProjects = projectsForDiscipline(item.key)
 
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        {courses.length === 0 ? (
-          <p className="text-muted-foreground text-sm">No courses found for this discipline.</p>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {courses.map((course) => (
-              <CourseCard key={course.id} course={course} showSemester />
+  return (
+    <main id="main-content" className="wrap wrap-wide">
+      <div className="breadcrumbs">
+        <Link to="/">home</Link>
+        <span>/</span>
+        <Link to="/disciplines">disciplines</Link>
+        <span>/</span>
+        <span>{item.label}</span>
+      </div>
+
+      <header className="discipline-header">
+        <div className="discipline-watermark">
+          {String(disciplineCourses.length).padStart(2, '0')}
+        </div>
+        <div className="discipline-rule" />
+        <h1>{item.label}</h1>
+        <p>{item.description}</p>
+        <div className="discipline-stats">
+          <span>
+            <b>{disciplineCourses.length}</b> courses
+          </span>
+          <span>
+            <b>{totalCredits(disciplineCourses)}</b> credits
+          </span>
+          {relatedProjects.length > 0 && (
+            <span>
+              <b>{relatedProjects.length}</b>{' '}
+              {relatedProjects.length === 1 ? 'related project' : 'related projects'}
+            </span>
+          )}
+        </div>
+      </header>
+
+      <nav className="discipline-switcher" aria-label="Switch discipline">
+        {DISCIPLINES.map((discipline) => (
+          <Link
+            className={discipline.key === item.key ? 'active' : ''}
+            key={discipline.key}
+            to={`/disciplines/${discipline.slug}`}
+          >
+            {discipline.label}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="section-label discipline-section-label">
+        <span className="section-number">/</span>
+        <span>coursework</span>
+        <span className="section-line" />
+        <span>{disciplineCourses.length} classes</span>
+      </div>
+      <div className="discipline-course-grid">
+        {disciplineCourses.map((course) => (
+          <article className="discipline-course-card" key={course.id}>
+            <div className="discipline-course-meta">
+              <span>{course.code}</span>
+              <span>
+                {course.semester} {course.year} · {course.credits} cr
+              </span>
+            </div>
+            <h2>{course.name}</h2>
+            <p>{course.shortAnnotation}</p>
+          </article>
+        ))}
+      </div>
+
+      {relatedProjects.length > 0 && (
+        <>
+          <div className="section-label discipline-section-label">
+            <span className="section-number">/</span>
+            <span>related work</span>
+            <span className="section-line" />
+          </div>
+          <div className="related-project-grid">
+            {relatedProjects.map((project) => (
+              <Link key={project.id} to={`/projects/${project.id}`}>
+                <h2>
+                  {project.title} <span>→</span>
+                </h2>
+                <p>{project.tagline}</p>
+              </Link>
             ))}
           </div>
-        )}
-
-        {relatedProjects.length > 0 && (
-          <div className="mt-16">
-            <h2 className="text-lg font-semibold text-foreground mb-6">Related Projects</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {relatedProjects.map((project) => (
-                <Link
-                  key={project.id}
-                  to={`/projects/${project.id}`}
-                  className="group border border-border rounded-xl p-5 hover:border-foreground/20 hover:shadow-sm transition-all duration-200"
-                >
-                  <h3 className="text-sm font-semibold text-foreground group-hover:text-foreground/80 transition-colors">
-                    {project.title}
-                    <span className="inline-block ml-1.5 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-1">{project.tagline}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+        </>
+      )}
     </main>
   )
 }
