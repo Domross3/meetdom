@@ -53,6 +53,12 @@ export default function ProjectDetailPage() {
 
       <div className="project-detail-layout">
         <article className="project-prose">
+          {project.update && (
+            <div className="project-update" role="note">
+              <span className="project-update-label">Update</span>
+              <p>{project.update}</p>
+            </div>
+          )}
           {project.images?.length > 0 && (
             <div className="project-gallery">
               {project.images.map((image) => (

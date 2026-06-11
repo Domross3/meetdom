@@ -6,9 +6,11 @@ export interface Project {
   tagline: string
   description: string
   details?: string
+  /** Prominent note shown at the top of the detail page (e.g. a status update). */
+  update?: string
   tags: string[]
   disciplines: Discipline[]
-  status: 'active' | 'paused'
+  status: 'active' | 'paused' | 'discontinued'
   startDate: string
   images?: { src: string; caption?: string }[]
   link?: string
@@ -28,9 +30,11 @@ export const projects: Project[] = [
       'A Python resume-tailoring system built around five specialized agents, a shared Pydantic state object, and a deterministic PDF renderer.',
     details:
       'The Analyzer extracts priorities from a job description. The Mapper rewrites and reorders resume content while preserving factual claims. The Pruner compresses the draft to one page. The Critic checks factual drift, numbers, proper nouns, and keyword coverage. A non-LLM Formatter renders the final PDF with ReportLab. Python checks handle project retention, number parity, malformed output, duplicate projects, and page count.',
+    update:
+      "Discontinued — the latest Claude update can do this well enough on its own that maintaining a dedicated multi-agent pipeline isn't worth it. Leaving it up as a record of the approach.",
     tags: ['Python', 'Multi-Agent Workflow', 'Pydantic', 'ReportLab', 'Claude API'],
     disciplines: ['CS', 'CogSci', 'Entrepreneurship'],
-    status: 'paused',
+    status: 'discontinued',
     startDate: '2026-03',
     repo: 'https://github.com/Domross3/job-bot-claude',
     link: 'https://resumeforge-lmgr.onrender.com/',
