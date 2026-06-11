@@ -1,6 +1,7 @@
 import type { Course, Discipline, DisciplineMeta, SemesterGroup } from '@/types'
 
 const SEMESTER_ORDER: Record<string, number> = {
+  'AP Credit': 0,
   Winter: 1,
   'Spring/Summer': 2,
   Fall: 3,
@@ -87,7 +88,7 @@ export function groupBySemester(courses: Course[]): SemesterGroup[] {
     const key = `${course.year}-${SEMESTER_ORDER[course.semester] ?? 0}`
     if (!map[key]) {
       map[key] = {
-        label: `${course.semester} ${course.year}`,
+        label: course.semester === 'AP Credit' ? 'AP Credit' : `${course.semester} ${course.year}`,
         semester: course.semester,
         year: course.year,
         sortKey: course.year * 10 + (SEMESTER_ORDER[course.semester] ?? 0),

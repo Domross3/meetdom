@@ -6,7 +6,7 @@ export type Discipline =
   | 'Entrepreneurship'
   | 'Extracurricular'
 
-export type Semester = 'Fall' | 'Winter' | 'Spring/Summer'
+export type Semester = 'Fall' | 'Winter' | 'Spring/Summer' | 'AP Credit'
 
 export interface Course {
   id: string

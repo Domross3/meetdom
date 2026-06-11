@@ -38,7 +38,11 @@ export default function Landing() {
               <div className="eyebrow">
                 University of Michigan · Computer Science &amp; Cognitive Science
               </div>
-              <h1>Welcome to my education.</h1>
+              <h1>
+                Welcome to
+                <br />
+                my website.
+              </h1>
               <p className="hero-pitch">
                 I study Computer Science and Cognitive Science at the University of Michigan,
                 with minors in Business, Philosophy, and Entrepreneurship. I build with AI
@@ -61,7 +65,7 @@ export default function Landing() {
               <div className="hero-stats">
                 <Stat label="majors" value="02" />
                 <Stat label="minors" value="03" />
-                <Stat label="disciplines" value="06" />
+                <Stat label="disciplines" value="05" />
                 <Stat label="courses" value={String(courses.length).padStart(2, '0')} accent />
               </div>
             </div>

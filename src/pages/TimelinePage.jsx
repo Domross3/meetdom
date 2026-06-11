@@ -87,7 +87,7 @@ export default function TimelinePage() {
       <div className="timeline-stat-strip">
         <TimelineStat label="courses" value={courses.length} />
         <TimelineStat label="credits" value={totalCredits()} />
-        <TimelineStat label="disciplines" value={`0${DISCIPLINES.length}`} />
+        <TimelineStat label="disciplines" value="05" />
         <TimelineStat
           label="span"
           value={`${Math.min(...years)}→${String(Math.max(...years)).slice(2)}`}
@@ -180,7 +180,8 @@ export default function TimelinePage() {
               <header className="semester-header">
                 <h2>{group.label}</h2>
                 <p>
-                  {group.courses.length} courses · {totalCredits(group.courses)} credits
+                  {group.courses.length} {group.courses.length === 1 ? 'course' : 'courses'} ·{' '}
+                  {totalCredits(group.courses)} credits
                 </p>
               </header>
 

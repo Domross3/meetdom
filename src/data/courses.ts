@@ -79,6 +79,19 @@ const courses: Course[] = [
     shortAnnotation: 'To avoid redundancy with AP Pysch, took a more biology-focused intro psych course.',
     longAnnotation: '',
   },
+  {
+    id: 'ap-calculus-i-2022',
+    code: 'AP CREDIT',
+    name: 'Calculus I',
+    disciplines: [],
+    semester: 'AP Credit',
+    year: 2022,
+    transferCredit: true,
+    credits: 2,
+    shortAnnotation:
+      'Scored a 4 on the AP Calculus BC exam and dropped all remaining AP credits to avoid paying upper-level tuition.',
+    longAnnotation: '',
+  },
 
   // ─── Winter 2023 ───────────────────────────────────────────────────────────
   {
@@ -494,9 +507,9 @@ const courses: Course[] = [
     semester: 'Spring/Summer',
     year: 2025,
     transferCredit: false,
-    credits: 0,
+    credits: 1,
     shortAnnotation:
-      'Worked in technical sales planning using Excel, SQL, and Power Automate. The Aalto course was the academic credit attached to this experience.',
+      'Worked in technical sales planning using Excel, SQL, and Power Automate. Took a one-credit class alongside the internship.',
     longAnnotation: '',
   },
 
@@ -639,6 +652,33 @@ const courses: Course[] = [
     transferCredit: false,
     credits: 3,
     shortAnnotation: 'How to make the business case for sustainability.',
+    longAnnotation: '',
+  },
+
+  // ─── Spring/Summer 2026 ────────────────────────────────────────────────────
+  {
+    id: 'eecs-482-spring-2026',
+    code: 'EECS 482',
+    name: 'Operating Systems',
+    disciplines: ['CS'],
+    semester: 'Spring/Summer',
+    year: 2026,
+    transferCredit: false,
+    credits: 4,
+    shortAnnotation: "You've heard the horrors.",
+    longAnnotation: '',
+  },
+  {
+    id: 'eecs-376-spring-2026',
+    code: 'EECS 376',
+    name: 'Foundations of Computer Science',
+    disciplines: ['CS', 'CogSci'],
+    semester: 'Spring/Summer',
+    year: 2026,
+    transferCredit: false,
+    credits: 4,
+    shortAnnotation:
+      '"Of all the courses I\'ve ever taken, this was one of them" - New York Times Review of CS Courses',
     longAnnotation: '',
   },
 ]
