@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import NavBar from '@/components/layout/NavBar'
+import Front from '@/pages/Front'
 import Landing from '@/pages/Landing'
 import DisciplinePage from '@/pages/DisciplinePage'
 import ProjectsPage from '@/pages/ProjectsPage'
@@ -23,12 +24,19 @@ function TimelineLoader() {
   )
 }
 
+/* The plain front page has no site chrome; every other page keeps the NavBar. */
+function SiteNav() {
+  const { pathname } = useLocation()
+  return pathname === '/' ? null : <NavBar />
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <NavBar />
+      <SiteNav />
       <Routes>
-        <Route path="/" element={<Landing />} />
+        <Route path="/" element={<Front />} />
+        <Route path="/classic" element={<Landing />} />
         <Route path="/discipline/:slug" element={<DisciplinePage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
